@@ -1,0 +1,964 @@
+<!-- Copyright (c) 2026 Tammy Richards. All Rights Reserved. -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Envision & Become. Create your vision, set meaningful resolutions, nurture your faith, and track your journey through 2027."
+    />
+    <title>Envision &amp; Become | Life in Progress 2027</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a href="#" class="brand"> ENVISION <span>&amp;</span> BECOME </a>
+
+      <nav class="main-nav">
+        <a href="#vision">My Vision</a>
+        <a href="#faith">Faith &amp; Spirit</a>
+        <a href="#resolutions">My Resolutions</a>
+        <a href="#monthly">Check-in Diary</a>
+        <a href="#progress">My Progress</a>
+      </nav>
+
+      <p class="edition">2027 EDITION</p>
+    </header>
+
+    <main class="dashboard">
+      <section class="welcome-section">
+        <p class="eyebrow">A NEW YEAR. A NEW CHAPTER.</p>
+        <h1>Become who you<br />were meant to be.</h1>
+        <p class="welcome-text">
+          A space for your dreams, your intentions, your faith, and every little
+          step that takes you closer.
+        </p>
+        <a href="#vision" class="primary-button"> Begin your journey </a>
+      </section>
+
+      <section class="content-section" id="vision">
+        <div class="section-heading">
+          <p class="eyebrow">DREAM IT. SEE IT. BELIEVE IT.</p>
+          <h2>My Vision Board</h2>
+          <p>
+            Anchor your year with your Word for 2027, speak daily affirmations,
+            and build multi-photo galleries for every dream.
+          </p>
+        </div>
+
+        <div class="affirmation-spotlight" id="affirmation-spotlight">
+          <div class="word-of-year-box">
+            <p class="eyebrow" style="margin-bottom: 6px">MY WORD FOR 2027</p>
+            <div class="word-display-row">
+              <h3 id="word-of-year-display">ABUNDANCE</h3>
+              <button
+                type="button"
+                id="edit-word-btn"
+                class="edit-button"
+                style="padding: 5px 12px"
+              >
+                Edit Word
+              </button>
+            </div>
+            <p id="word-meaning-display" class="word-meaning-text">
+              Walking in overflow, spiritual growth, and purposeful alignment.
+            </p>
+
+            <form id="word-of-year-form" class="mini-inline-form" hidden>
+              <input
+                type="text"
+                id="word-of-year-input"
+                placeholder="Your Word (e.g., RESTORATION, BOLDNESS)..."
+                required
+              />
+              <input
+                type="text"
+                id="word-meaning-input"
+                placeholder="Short scripture or meaning behind your word..."
+              />
+              <button type="submit" class="primary-button">Save Word</button>
+              <button
+                type="button"
+                id="cancel-word-btn"
+                class="secondary-button"
+              >
+                Cancel
+              </button>
+            </form>
+          </div>
+
+          <hr class="spotlight-divider" />
+
+          <p class="eyebrow" style="margin-bottom: 8px">DAILY AFFIRMATION</p>
+          <blockquote id="active-affirmation-text">
+            "I am walking boldly into every door prepared for me in 2027."
+          </blockquote>
+          <div class="affirmation-controls">
+            <button
+              type="button"
+              id="next-affirmation-btn"
+              class="secondary-button"
+            >
+              Next Affirmation
+            </button>
+            <button
+              type="button"
+              id="toggle-affirmation-form-btn"
+              class="secondary-button"
+            >
+              + Add / Customize Affirmation
+            </button>
+          </div>
+
+          <form id="affirmation-form" class="mini-inline-form" hidden>
+            <input
+              type="text"
+              id="new-affirmation-input"
+              placeholder="Write your personal affirmation or scripture..."
+              required
+            />
+            <button type="submit" class="primary-button">Save</button>
+            <button
+              type="button"
+              id="cancel-affirmation-btn"
+              class="secondary-button"
+            >
+              Cancel
+            </button>
+          </form>
+        </div>
+
+        <div class="board-switcher">
+          <div
+            class="diary-tabs"
+            id="vision-timeframe-tabs"
+            style="margin-bottom: 0"
+          >
+            <button
+              type="button"
+              class="filter-pill active"
+              data-timeframe="Full Year"
+            >
+              Full Year 2027 Board
+            </button>
+            <select id="vision-month-select" class="board-month-select">
+              <option value="">Select Monthly Board...</option>
+              <option value="January">January Board</option>
+              <option value="February">February Board</option>
+              <option value="March">March Board</option>
+              <option value="April">April Board</option>
+              <option value="May">May Board</option>
+              <option value="June">June Board</option>
+              <option value="July">July Board</option>
+              <option value="August">August Board</option>
+              <option value="September">September Board</option>
+              <option value="October">October Board</option>
+              <option value="November">November Board</option>
+              <option value="December">December Board</option>
+            </select>
+          </div>
+
+          <div class="master-board-upload">
+            <button
+              type="button"
+              id="toggle-collage-view-btn"
+              class="secondary-button"
+            >
+              View as Auto-Collage Wall
+            </button>
+            <label for="master-board-file" class="secondary-button">
+              Upload Wallpaper / Master Collage
+            </label>
+            <input type="file" id="master-board-file" accept="image/*" hidden />
+            <button
+              type="button"
+              id="remove-master-board-btn"
+              class="delete-button"
+              hidden
+            >
+              Remove Wallpaper
+            </button>
+          </div>
+        </div>
+
+        <div id="master-board-display" class="master-board-display" hidden>
+          <img id="master-board-img" src="" alt="Uploaded Vision Board" />
+        </div>
+
+        <div id="vision-category-filters" class="category-filters" hidden></div>
+
+        <div class="empty-state" id="vision-empty">
+          <span class="empty-icon">*</span>
+          <h3 id="vision-empty-title">Your Full Year vision starts here.</h3>
+          <p>
+            Add vision cards with multiple labeled photos (e.g., Bali, Turkey,
+            Prayers, Dream House) or upload your wallpaper above.
+          </p>
+        </div>
+
+        <div id="vision-list" class="vision-grid" hidden></div>
+
+        <form id="vision-form" class="resolution-form-card" hidden>
+          <p class="eyebrow">NEW VISION CARD</p>
+          <h3 id="vision-form-heading">Add to your vision board</h3>
+
+          <div class="form-group">
+            <label for="vision-title">Vision Card Title</label>
+            <input
+              type="text"
+              id="vision-title"
+              placeholder="e.g., 2027 Travel Wishlist, Daily Prayer & Fasting..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="vision-caption"
+              >Affirmation, Scripture, or Overall Note</label
+            >
+            <textarea
+              id="vision-caption"
+              rows="2"
+              placeholder="Describe the vision, scripture, or why it matters..."
+            ></textarea>
+          </div>
+
+          <div class="diary-form-row">
+            <div class="form-group">
+              <label for="vision-board-scope">Board Placement</label>
+              <select id="vision-board-scope">
+                <option value="Full Year">Full Year 2027 Board</option>
+                <option value="January">January</option>
+                <option value="February">February</option>
+                <option value="March">March</option>
+                <option value="April">April</option>
+                <option value="May">May</option>
+                <option value="June">June</option>
+                <option value="July">July</option>
+                <option value="August">August</option>
+                <option value="September">September</option>
+                <option value="October">October</option>
+                <option value="November">November</option>
+                <option value="December">December</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="vision-category">Life Area / Category</label>
+              <select id="vision-category"></select>
+            </div>
+          </div>
+
+          <div class="form-group" id="vision-custom-category-group" hidden>
+            <label for="vision-custom-category-input">New Category Name</label>
+            <input
+              type="text"
+              id="vision-custom-category-input"
+              placeholder="e.g., Faith & Spirituality, Dream Home..."
+            />
+          </div>
+
+          <div class="diary-form-row">
+            <div class="form-group">
+              <label for="vision-status">Current Progress Status</label>
+              <select id="vision-status">
+                <option value="Envisioned">Envisioned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Halfway There">Halfway There</option>
+                <option value="Almost Done">Almost Done</option>
+                <option value="Achieved">Achieved</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="vision-target">Target Date / Milestone</label>
+              <input
+                type="text"
+                id="vision-target"
+                placeholder="e.g., Q3 2027, Dec 2027"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Photos &amp; Individual Titles / Tags</label>
+            <div id="vision-media-slots" class="media-slots-container"></div>
+            <button
+              type="button"
+              id="add-gallery-slot-btn"
+              class="secondary-button"
+              style="margin-top: 10px; padding: 8px 16px; font-size: 12px"
+            >
+              + Add Another Photo to This Card
+            </button>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              id="cancel-vision-btn"
+              class="secondary-button"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="primary-button">
+              Save to Vision Board
+            </button>
+          </div>
+        </form>
+
+        <div style="text-align: center; margin-top: 24px">
+          <button class="primary-button" id="add-vision-btn" type="button">
+            + Add Vision Card
+          </button>
+        </div>
+      </section>
+
+      <section class="content-section" id="faith">
+        <div class="section-heading">
+          <p class="eyebrow">WALK BY FAITH. GROW IN GRACE.</p>
+          <h2>Faith &amp; Spirituality Sanctuary</h2>
+          <p>
+            Your daily Bible reading &amp; journal, fasting schedule, prayer
+            requests, and testimonies of answered prayers.
+          </p>
+        </div>
+
+        <div class="faith-stats-bar">
+          <div class="faith-stat-chip">
+            <strong id="faith-bible-count">0</strong>
+            <span>Bible Readings</span>
+          </div>
+          <div class="faith-stat-chip">
+            <strong id="faith-fast-count">0</strong>
+            <span>Fasts Logged</span>
+          </div>
+          <div class="faith-stat-chip">
+            <strong id="faith-prayer-count">0</strong>
+            <span>Active Prayers</span>
+          </div>
+          <div class="faith-stat-chip">
+            <strong id="faith-answered-count">0</strong>
+            <span>Answered Prayers</span>
+          </div>
+        </div>
+
+        <div class="diary-tabs" id="faith-tabs">
+          <button
+            type="button"
+            class="filter-pill active"
+            data-faithtab="bible"
+          >
+            Bible Reading &amp; Journal
+          </button>
+          <button type="button" class="filter-pill" data-faithtab="fasting">
+            Fasting Schedule
+          </button>
+          <button type="button" class="filter-pill" data-faithtab="prayers">
+            Prayer List
+          </button>
+          <button type="button" class="filter-pill" data-faithtab="testimonies">
+            Answered Prayers &amp; Testimonies
+          </button>
+        </div>
+
+        <div id="faith-panel-bible" class="faith-panel">
+          <form id="bible-form" class="diary-form-card" hidden>
+            <p class="eyebrow">DAILY SCRIPTURE LOG</p>
+            <h4>Log Bible Reading &amp; Revelation</h4>
+
+            <div class="diary-form-row">
+              <div class="form-group">
+                <label for="bible-passage">Book, Chapter &amp; Verses</label>
+                <input
+                  type="text"
+                  id="bible-passage"
+                  placeholder="e.g., Psalm 91, Proverbs 3:1-12, Esther 4"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="bible-date">Date Read</label>
+                <input type="text" id="bible-date" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bible-verse"
+                >Standout Verse / Promise (Optional)</label
+              >
+              <input
+                type="text"
+                id="bible-verse"
+                placeholder="Write a key verse that spoke to you today..."
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="bible-notes"
+                >Journal Revelation &amp; Application (Optional)</label
+              >
+              <textarea
+                id="bible-notes"
+                rows="3"
+                placeholder="What is God teaching you through this passage today?"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                id="cancel-bible-btn"
+                class="secondary-button"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="primary-button">
+                Save Bible Entry
+              </button>
+            </div>
+          </form>
+
+          <div style="text-align: center; margin-bottom: 24px">
+            <button type="button" id="show-bible-form" class="primary-button">
+              + Log Daily Bible Reading
+            </button>
+          </div>
+
+          <div id="bible-list" class="diary-entries-list"></div>
+        </div>
+
+        <div id="faith-panel-fasting" class="faith-panel" hidden>
+          <form id="fasting-form" class="diary-form-card" hidden>
+            <p class="eyebrow">CONSECRATION &amp; FASTING</p>
+            <h4>Schedule or Log a Fast</h4>
+
+            <div class="diary-form-row">
+              <div class="form-group">
+                <label for="fast-type">Type of Fast</label>
+                <select id="fast-type"></select>
+                <div
+                  id="custom-fast-type-group"
+                  style="margin-top: 10px"
+                  hidden
+                >
+                  <input
+                    type="text"
+                    id="custom-fast-type-input"
+                    placeholder="Enter custom fast type..."
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="fast-purpose">Spiritual Focus / Category</label>
+                <select id="fast-purpose"></select>
+                <div
+                  id="custom-fast-purpose-group"
+                  style="margin-top: 10px"
+                  hidden
+                >
+                  <input
+                    type="text"
+                    id="custom-fast-purpose-input"
+                    placeholder="e.g., Family Restoration, Exam Wisdom..."
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="diary-form-row">
+              <div class="form-group">
+                <label for="fast-dates">Dates / Duration</label>
+                <input
+                  type="text"
+                  id="fast-dates"
+                  placeholder="e.g., Jan 5 - Jan 25 (21 Days), 3-Day Esther Fast"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="fast-status">Status</label>
+                <select id="fast-status">
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Active / Fasting Now">
+                    Active / Fasting Now
+                  </option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fast-prayer-focus"
+                >Scripture Anchor &amp; Prayer Focus (Optional)</label
+              >
+              <textarea
+                id="fast-prayer-focus"
+                rows="2"
+                placeholder="What are you believing God for during this fast?"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                id="cancel-fast-btn"
+                class="secondary-button"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="primary-button">
+                Save Fast Schedule
+              </button>
+            </div>
+          </form>
+
+          <div style="text-align: center; margin-bottom: 24px">
+            <button type="button" id="show-fast-form" class="primary-button">
+              + Add Fasting Schedule
+            </button>
+          </div>
+
+          <div id="fasting-list" class="resolutions-grid"></div>
+        </div>
+
+        <div id="faith-panel-prayers" class="faith-panel" hidden>
+          <div id="prayer-category-filters" class="category-filters"></div>
+
+          <form id="prayer-form" class="diary-form-card" hidden>
+            <p class="eyebrow">BRING IT BEFORE GOD</p>
+            <h4>Add a Prayer Request</h4>
+
+            <div class="diary-form-row">
+              <div class="form-group">
+                <label for="prayer-title">Prayer Title / Petition</label>
+                <input
+                  type="text"
+                  id="prayer-title"
+                  placeholder="e.g., Open doors for International Studies"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="prayer-category">Prayer Category</label>
+                <select id="prayer-category"></select>
+                <div
+                  id="custom-prayer-cat-group"
+                  style="margin-top: 10px"
+                  hidden
+                >
+                  <input
+                    type="text"
+                    id="custom-prayer-cat-input"
+                    placeholder="Type custom prayer category..."
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prayer-details"
+                >Details &amp; Promise Scripture (Optional)</label
+              >
+              <textarea
+                id="prayer-details"
+                rows="3"
+                placeholder="Write your prayer points and scripture to stand on..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                id="cancel-prayer-btn"
+                class="secondary-button"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="primary-button">
+                Save Prayer Request
+              </button>
+            </div>
+          </form>
+
+          <div style="text-align: center; margin-bottom: 24px">
+            <button type="button" id="show-prayer-form" class="primary-button">
+              + Add Prayer Request
+            </button>
+          </div>
+
+          <div id="prayer-list" class="resolutions-grid"></div>
+        </div>
+
+        <div id="faith-panel-testimonies" class="faith-panel" hidden>
+          <form id="testimony-form" class="diary-form-card" hidden>
+            <p class="eyebrow">PRAISE REPORT &amp; TESTIMONY</p>
+            <h4>Record an Answered Prayer or Testimony</h4>
+
+            <div class="diary-form-row">
+              <div class="form-group">
+                <label for="testimony-title">What God Did</label>
+                <input
+                  type="text"
+                  id="testimony-title"
+                  placeholder="e.g., Provision for 2027 goals, Healing..."
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="testimony-category">Category</label>
+                <select id="testimony-category"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="testimony-story"
+                >Your Testimony &amp; Gratitude (Optional)</label
+              >
+              <textarea
+                id="testimony-story"
+                rows="3"
+                placeholder="Share how this prayer was answered so you always remember..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                id="cancel-testimony-btn"
+                class="secondary-button"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="primary-button">
+                Save Testimony
+              </button>
+            </div>
+          </form>
+
+          <div style="text-align: center; margin-bottom: 24px">
+            <button
+              type="button"
+              id="show-testimony-form"
+              class="primary-button"
+            >
+              + Add Testimony / Praise Report
+            </button>
+          </div>
+
+          <div id="testimony-list" class="resolutions-grid"></div>
+        </div>
+      </section>
+
+      <section class="content-section" id="resolutions">
+        <div class="section-heading">
+          <p class="eyebrow">SMALL STEPS. MEANINGFUL CHANGE.</p>
+          <h2>My 2027 Resolutions</h2>
+          <p>Turn the things that matter into goals you can work towards.</p>
+        </div>
+
+        <div class="empty-state" id="resolution-empty">
+          <span class="empty-icon">*</span>
+          <h3>What do you want to become?</h3>
+          <p>Start with one meaningful resolution. You can build from there.</p>
+        </div>
+
+        <div id="category-filters" class="category-filters" hidden></div>
+
+        <div id="resolution-list" class="resolutions-grid" hidden></div>
+
+        <form id="resolution-form" class="resolution-form-card" hidden>
+          <p class="eyebrow">NEW 2027 INTENTION</p>
+          <h3>Add a resolution</h3>
+
+          <div class="form-group">
+            <label for="res-title">Resolution</label>
+            <input
+              type="text"
+              id="res-title"
+              placeholder="e.g., Build my first web application"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="res-why">Why</label>
+            <textarea
+              id="res-why"
+              rows="3"
+              placeholder="Why does this goal matter to you?"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="res-category">Category</label>
+            <select id="res-category"></select>
+          </div>
+
+          <div class="form-group" id="custom-category-group" hidden>
+            <label for="custom-category-input">New Category Name</label>
+            <input
+              type="text"
+              id="custom-category-input"
+              placeholder="e.g., Faith & Spirituality, Creative Arts..."
+            />
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              id="cancel-resolution-btn"
+              class="secondary-button"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="primary-button">
+              Save resolution
+            </button>
+          </div>
+        </form>
+
+        <div style="text-align: center; margin-top: 24px">
+          <button
+            class="primary-button"
+            id="show-resolution-form"
+            type="button"
+          >
+            + Add a resolution
+          </button>
+        </div>
+      </section>
+
+      <section class="content-section" id="monthly">
+        <div class="section-heading">
+          <p class="eyebrow">ONE STEP AT A TIME</p>
+          <h2>Your 2027 Check-in Diary</h2>
+          <p>
+            Select any month (or Full Year Review) to log daily, weekly,
+            biweekly, monthly, or yearly reflections on your journey.
+          </p>
+        </div>
+
+        <div class="month-grid" id="month-grid"></div>
+
+        <div id="diary-workspace" class="diary-workspace" hidden>
+          <div class="diary-header">
+            <div>
+              <p class="eyebrow" id="diary-eyebrow">2027 REFLECTION LOG</p>
+              <h3 id="diary-month-title">January Diary</h3>
+            </div>
+            <button type="button" id="close-diary-btn" class="secondary-button">
+              Close Log
+            </button>
+          </div>
+
+          <div class="diary-tabs" id="diary-tabs">
+            <button type="button" class="filter-pill active" data-cadence="All">
+              All Entries
+            </button>
+            <button type="button" class="filter-pill" data-cadence="Daily">
+              Daily
+            </button>
+            <button type="button" class="filter-pill" data-cadence="Weekly">
+              Weekly
+            </button>
+            <button type="button" class="filter-pill" data-cadence="Biweekly">
+              Biweekly
+            </button>
+            <button type="button" class="filter-pill" data-cadence="Monthly">
+              Monthly
+            </button>
+            <button type="button" class="filter-pill" data-cadence="Yearly">
+              Yearly
+            </button>
+          </div>
+
+          <div class="diary-search-wrap">
+            <input
+              type="search"
+              id="diary-search"
+              placeholder="Search entries by keyword, goal, or label..."
+            />
+          </div>
+
+          <form id="diary-form" class="diary-form-card" hidden>
+            <p class="eyebrow">NEW DIARY ENTRY</p>
+            <h4 id="diary-form-heading">Log Check-in</h4>
+
+            <div class="diary-form-row">
+              <div class="form-group">
+                <label for="diary-cadence">Check-in Type</label>
+                <select id="diary-cadence">
+                  <option value="Daily">Daily Check-in</option>
+                  <option value="Weekly">Weekly Check-in</option>
+                  <option value="Biweekly">Biweekly Check-in</option>
+                  <option value="Monthly">Monthly Review</option>
+                  <option value="Yearly">Yearly Review</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="diary-period">Timeframe / Label</label>
+                <input
+                  type="text"
+                  id="diary-period"
+                  placeholder="e.g., Day 12, Week 1, Q1 Review, 2027 Wrap-Up"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="diary-form-row">
+              <div class="form-group">
+                <label for="diary-resolution">Focus Resolution / Area</label>
+                <select id="diary-resolution"></select>
+                <div id="custom-focus-group" style="margin-top: 10px" hidden>
+                  <input
+                    type="text"
+                    id="custom-focus-input"
+                    placeholder="Type custom focus area..."
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="diary-mood">Momentum &amp; Mood</label>
+                <select id="diary-mood"></select>
+                <div id="custom-mood-group" style="margin-top: 10px" hidden>
+                  <input
+                    type="text"
+                    id="custom-mood-input"
+                    placeholder="Type custom mood or energy..."
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="diary-wins">Wins, Gratitude &amp; Progress</label>
+              <textarea
+                id="diary-wins"
+                rows="3"
+                placeholder="What went well? What steps did you take toward your goals?"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="diary-lessons">Challenges &amp; Next Steps</label>
+              <textarea
+                id="diary-lessons"
+                rows="2"
+                placeholder="Any obstacles or adjustments for the next check-in?"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                id="cancel-diary-btn"
+                class="secondary-button"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="primary-button">
+                Save Diary Entry
+              </button>
+            </div>
+          </form>
+
+          <div style="text-align: center; margin-bottom: 28px">
+            <button type="button" id="show-diary-form" class="primary-button">
+              + Write New Check-in
+            </button>
+          </div>
+
+          <div id="diary-entries-list" class="diary-entries-list"></div>
+        </div>
+      </section>
+
+      <section class="overview" id="progress">
+        <div class="section-heading">
+          <p class="eyebrow">YOUR 2027 COMMAND DASHBOARD</p>
+          <h2>My Progress Overview</h2>
+          <p>
+            Track live momentum across every vision category, resolution, faith
+            milestone, and check-in cadence.
+          </p>
+        </div>
+
+        <div class="overview-grid" style="margin-bottom: 36px">
+          <article class="overview-card">
+            <p class="card-label">My Visions</p>
+            <h3 id="vision-count">0</h3>
+            <p id="vision-achieved-sub">0 achieved so far</p>
+          </article>
+
+          <article class="overview-card">
+            <p class="card-label">My Resolutions</p>
+            <h3 id="resolution-count">0</h3>
+            <p id="resolution-done-sub">0 completed</p>
+          </article>
+
+          <article class="overview-card">
+            <p class="card-label">Overall Completion</p>
+            <h3 id="progress-percent">0%</h3>
+            <p>Combined goal progress</p>
+          </article>
+        </div>
+
+        <div id="progress-dashboard-grid" class="progress-dashboard-grid"></div>
+
+        <div class="backup-card">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 6px">
+              SAFEGUARD YOUR 2027 JOURNEY
+            </p>
+            <h3>Backup &amp; Restore Data</h3>
+            <p>
+              Download a full backup file of your Vision Board, photos, Faith
+              Sanctuary, Resolutions, and Check-in Diary—or restore from a saved
+              backup anytime.
+            </p>
+          </div>
+
+          <div class="backup-actions">
+            <button type="button" id="export-backup-btn" class="primary-button">
+              Download 2027 Backup (.json)
+            </button>
+            <label for="import-backup-file" class="secondary-button">
+              Restore from Backup
+            </label>
+            <input
+              type="file"
+              id="import-backup-file"
+              accept=".json,application/json"
+              hidden
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>ENVISION &amp; BECOME - LIFE IN PROGRESS 2027</p>
+      <p>Your vision. Your goals. Your journey.</p>
+      <p style="margin-top: 8px; font-size: 11px">
+        Created &amp; Designed by Tammy Richards &bull; &copy; 2026 All Rights
+        Reserved.
+      </p>
+    </footer>
+    html>
+  </body>
+</html>
