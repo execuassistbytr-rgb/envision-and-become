@@ -1,17 +1,35 @@
 /* Copyright (c) 2026 Tammy Richards. All Rights Reserved. */
+@import url("https://googleapis.com");
 
-:root {
-  --color-background: #f8f6f1;
+:root,
+[data-theme="dark"] {
+  --color-background: #110b13;
+  --color-surface: #1b121e;
+  --color-primary: #e8c587;
+  --color-secondary: #c99dc2;
+  --color-accent: #f3d5b5;
+  --color-text: #f5efe6;
+  --color-muted: #b5a7b8;
+  --color-border: rgba(232, 197, 135, 0.22);
+  --plum-royal: #3b1e36;
+  --plum-glow: #582c50;
+
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-theme="light"] {
+  --color-background: #f8f5f1;
   --color-surface: #ffffff;
-  --color-primary: #443447;
-  --color-secondary: #8c9b83;
+  --color-primary: #3b1e36;
+  --color-secondary: #6c3b64;
   --color-accent: #c5a46d;
-  --color-text: #38343a;
-  --color-muted: #89838a;
-  --color-border: #e8e3dc;
-
-  --font-heading: Georgia, serif;
-  --font-body: Arial, sans-serif;
+  --color-text: #231921;
+  --color-muted: #6b5e68;
+  --color-border: #e5ddd5;
+  --plum-royal: #3b1e36;
+  --plum-glow: #582c50;
 }
 
 * {
@@ -1271,88 +1289,903 @@ footer p:first-child {
 [hidden] {
   display: none !important;
 }
+/* FLAGSHIP LUXURY DARK ENHANCEMENTS */
+[data-theme="dark"] .site-header {
+  background: linear-gradient(135deg, #1b0e19 0%, #2d1629 100%);
+  border-bottom: 1px solid rgba(232, 197, 135, 0.25);
+}
 
-/* RESPONSIVE ADJUSTMENTS */
-@media (max-width: 900px) {
-  .vision-grid,
-  .vision-grid.collage-mode {
-    column-count: 2;
-  }
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
 
-  .progress-dashboard-grid {
-    grid-template-columns: 1fr;
+.tool-pill-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tool-pill-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.tool-pill-btn.gold-pill {
+  background: linear-gradient(135deg, #3b1e36 0%, #582c50 100%);
+  border-color: #e8c587;
+  color: #f3d5b5;
+}
+
+.motive-ribbon {
+  background: linear-gradient(90deg, #241321 0%, #3b1e36 50%, #241321 100%);
+  border-bottom: 1px solid rgba(232, 197, 135, 0.24);
+  padding: 14px 8%;
+}
+
+[data-theme="light"] .motive-ribbon {
+  background: linear-gradient(90deg, #f3eaf1 0%, #f7efe8 100%);
+}
+
+.motive-ribbon-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.motive-badge {
+  background: rgba(232, 197, 135, 0.16);
+  border: 1px solid rgba(232, 197, 135, 0.45);
+  color: #f3d5b5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .motive-badge {
+  background: #3b1e36;
+  color: #f3d5b5;
+}
+
+.motive-ribbon-inner p {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--color-text);
+  flex: 1;
+}
+
+.motive-next-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.hero-cta-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+[data-theme="dark"] .primary-button {
+  background: linear-gradient(135deg, #e8c587 0%, #c59b57 100%);
+  color: #1a0f18;
+  font-weight: 700;
+  border: none;
+}
+
+[data-theme="dark"] .primary-button:hover {
+  filter: brightness(1.07);
+}
+
+[data-theme="dark"] .secondary-button,
+[data-theme="dark"] .edit-button {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 197, 135, 0.35);
+  color: #f5efe6;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: #140d17;
+  border-color: rgba(232, 197, 135, 0.25);
+  color: #f5efe6;
+}
+
+/* SUMMARY CARD & HOW IT WORKS MODALS */
+.flagship-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 6, 12, 0.78);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 2000;
+}
+
+.flagship-modal.hidden {
+  display: none !important;
+}
+
+.flagship-modal-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: 24px;
+  width: min(580px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.flagship-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.flagship-modal-head h3 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.flagship-close {
+  background: none;
+  border: none;
+  font-size: 26px;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.golden-poster {
+  background: linear-gradient(145deg, #241121 0%, #3b1e36 55%, #1d101b 100%);
+  border: 1.5px solid #e8c587;
+  border-radius: 14px;
+  padding: 22px;
+  color: #fff;
+}
+
+.golden-poster-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #f3d5b5;
+  margin-bottom: 8px;
+}
+
+.golden-poster h4 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  margin: 0 0 14px;
+  color: #fff;
+}
+
+.golden-poster-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.golden-poster-list li {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #e8c587;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.golden-poster-list li span {
+  display: block;
+  font-size: 12px;
+  color: #e6cde1;
+  margin-top: 2px;
+}
+
+.golden-poster-footer {
+  text-align: center;
+  font-size: 11px;
+  color: #f3d5b5;
+  border-top: 1px solid rgba(232, 197, 135, 0.25);
+  padding-top: 10px;
+}
+
+.flagship-modal-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.flagship-btn-group {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.guide-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.guide-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.guide-box h4 {
+  color: var(--color-primary);
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.guide-box p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
   }
+  #main-summary-poster,
+  #main-summary-poster * {
+    visibility: visible;
+  }
+  #main-summary-poster {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    border-radius: 0;
+  }
+}
+/* LARGER HEADER, ACTIVE NAV TAB & UNCROPPED VISION IMAGES */
+.site-header {
+  padding: 22px 5%;
+}
+
+.brand {
+  font-size: 17px;
+  letter-spacing: 3px;
+}
+
+.main-nav {
+  gap: 20px;
+}
+
+.main-nav a {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+
+.main-nav a.active-sec-tab {
+  background: linear-gradient(135deg, #3b1e36 0%, #582c50 100%);
+  color: #f3d5b5;
+  border: 1px solid rgba(232, 197, 135, 0.45);
+}
+
+.vision-image,
+.mini-gallery-tile img,
+.collage-mosaic-tile img,
+#master-board-img {
+  object-fit: contain !important;
+  background: #140c17;
+}
+/* SPACIOUS TWO-ROW HEADER & FOLDER TABS (MATCHING CHALLENGE LAYOUT) */
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px 24px;
+  padding: 24px 6% 0;
+}
+
+.brand {
+  font-size: 22px;
+  letter-spacing: 3.5px;
+}
+
+.header-tools {
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.tool-pill-btn {
+  font-size: 13px;
+  padding: 8px 15px;
+}
+
+.main-nav {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  gap: 10px;
+  border-top: 1px solid rgba(232, 197, 135, 0.18);
+  padding-top: 14px;
+}
+
+.main-nav a {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 12px 12px 0 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+
+.main-nav a.active-sec-tab {
+  background: var(--color-background);
+  color: var(--color-primary);
+  border-color: rgba(232, 197, 135, 0.35);
+}
+
+.motive-ribbon {
+  padding: 18px 6%;
+}
+
+.motive-ribbon-inner p {
+  font-size: 21px;
 }
 
 @media (max-width: 820px) {
   .site-header {
-    flex-direction: column;
-    gap: 16px;
-    padding: 20px 6%;
-  }
-
-  .overview-grid,
-  .resolutions-grid,
-  .diary-form-row,
-  .faith-stats-bar {
     grid-template-columns: 1fr;
+    padding: 20px 5% 0;
   }
-
-  .month-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .header-tools {
+    justify-content: flex-start;
   }
 }
+/* UNIFORM HEADER BUTTONS, LARGER RIBBON PILLS & FULL-TILE COVER IMAGES */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 20px 6% 0;
+}
 
-@media (max-width: 550px) {
-  .vision-grid,
-  .vision-grid.collage-mode {
-    column-count: 1;
-  }
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 
-  .main-nav {
-    gap: 14px;
-    font-size: 13px;
-  }
+.tool-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
 
-  .welcome-section {
-    padding: 60px 10px;
-  }
+.main-nav {
+  flex-basis: 100%;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(232, 197, 135, 0.18);
+  padding-top: 12px;
+}
 
-  .month-grid {
-    grid-template-columns: 1fr;
-  }
-  /* STAGE 7: BACKUP & RESTORE CARD */
-  .backup-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: 28px 32px;
-    margin-top: 28px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-  }
+.motive-badge {
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  padding: 7px 14px;
+}
 
-  .backup-card h3 {
-    color: var(--color-primary);
-    font-family: var(--font-heading);
-    font-size: 22px;
-    font-weight: 400;
-    margin-bottom: 6px;
-  }
+.motive-next-btn {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 15px;
+}
 
-  .backup-card p:last-child {
-    color: var(--color-muted);
-    font-size: 14px;
-    max-width: 540px;
-  }
+.vision-image,
+.mini-gallery-tile img,
+.collage-mosaic-tile img,
+#master-board-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+/* PHASE A: READABLE 16PX TYPOGRAPHY, TOP-RIGHT TOOLS, CENTERED NAV & SPACING */
+body {
+  font-size: 16px;
+  line-height: 1.65;
+}
 
-  .backup-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-  }
+.section-heading {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-heading p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 22px 6% 0;
+}
+
+.brand {
+  font-size: 22px;
+  letter-spacing: 3.5px;
+  margin-right: auto;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tool-pill-btn {
+  min-height: 38px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.main-nav {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(232, 197, 135, 0.2);
+  padding-top: 14px;
+}
+
+.main-nav a {
+  font-size: 15.5px;
+  font-weight: 700;
+  padding: 10px 20px;
+}
+
+/* SPACIOUS MOTIVATION RIBBON & EQUAL BUTTONS */
+.motive-ribbon {
+  padding: 18px 6%;
+}
+
+.motive-ribbon-inner {
+  gap: 20px;
+}
+
+.motive-badge,
+.motive-next-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.motive-ribbon-inner p {
+  font-size: 21px;
+  line-height: 1.45;
+  padding: 0 8px;
+}
+
+/* BRIGHT YEARLY REVIEW BUTTON, DIARY SPACING & BACKUP SPACING */
+.yearly-tile {
+  background: linear-gradient(135deg, #3b1e36 0%, #582c50 100%) !important;
+  color: #f5efe6 !important;
+  border: 1.5px solid #e8c587 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+#diary-workspace {
+  margin-top: 28px !important;
+}
+
+.backup-card {
+  margin-top: 42px !important;
+}
+
+/* LARGER READABLE CARD TEXT ACROSS ALL MODULES */
+.resolution-card p,
+.vision-card p,
+.diary-entry-card p,
+.testimony-card p,
+.progress-bar-labels,
+.guide-box p {
+  font-size: 15px !important;
+}
+
+.resolution-category,
+.cadence-badge,
+.mood-badge,
+.vision-target {
+  font-size: 12px !important;
+}
+/* PHASE B: TOP-RIGHT HEADER ALIGNMENT, LARGE READABLE TEXT & COMPACT EXPANDABLE CARDS */
+.site-header {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 16px 24px !important;
+  padding: 22px 6% 0 !important;
+}
+
+.brand {
+  order: 1;
+  font-size: 23px !important;
+  letter-spacing: 3.5px;
+}
+
+.header-tools {
+  order: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.main-nav {
+  order: 3;
+  flex-basis: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(232, 197, 135, 0.2);
+  padding-top: 14px;
+}
+
+.motive-badge,
+.motive-next-btn {
+  min-height: 40px !important;
+  padding: 9px 18px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+/* GLOBAL READABLE FONT SIZE BOOST (NO SQUINTING!) */
+body,
+p,
+input,
+select,
+textarea,
+button {
+  font-size: 16px !important;
+}
+
+.eyebrow,
+.card-label,
+.resolution-category,
+.cadence-badge,
+.mood-badge,
+.vision-target,
+.resolution-dates {
+  font-size: 13px !important;
+}
+
+.tool-pill-btn,
+.filter-pill,
+.edit-button,
+.delete-button,
+.secondary-button,
+.primary-button {
+  font-size: 14px !important;
+}
+
+/* COMPACT EXPANDABLE CARDS ACROSS ENVISION, BECOME, FAITH & DIARY */
+.compact-details-drawer.is-collapsed {
+  display: none !important;
+}
+
+.expand-toggle-btn {
+  background: rgba(232, 197, 135, 0.14);
+  border: 1px solid rgba(232, 197, 135, 0.4);
+  color: var(--color-primary);
+  font-size: 13px !important;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.expand-toggle-btn:hover {
+  background: rgba(232, 197, 135, 0.26);
+}
+
+.faith-unified-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+
+.faith-unified-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+/* CENTERED BANNER TEXT, ACCORDION ROWS & PHOTO-TILE VISION CARDS */
+.motive-ribbon-inner p {
+  text-align: center !important;
+}
+
+/* 1. SINGLE-ROW ACCORDION LIST FOR RESOLUTIONS, FAITH & DIARY */
+.accordion-list-mode {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.accordion-item-card {
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.accordion-item-card:hover {
+  border-color: var(--color-primary) !important;
+}
+
+.accordion-row-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--color-text);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+}
+
+.accordion-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.accordion-row-title {
+  font-size: 16.5px !important;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.accordion-row-meta {
+  font-size: 13.5px !important;
+  color: var(--color-muted);
+}
+
+.accordion-chevron {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-primary);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.accordion-item-card.is-open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-body-panel {
+  display: none;
+  padding: 16px 20px 18px;
+  border-top: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.accordion-item-card.is-open .accordion-body-panel {
+  display: block;
+}
+
+/* 2. PHOTO-TILE VISION CARDS (IMAGE + TITLE BAR + EXPAND BUTTON) */
+.vision-card {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.vision-tile-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #241121 0%, #3b1e36 100%);
+  border-top: 1px solid rgba(232, 197, 135, 0.25);
+}
+
+.vision-tile-bar h4 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px !important;
+  font-weight: 700;
+  color: #f3d5b5;
+}
+
+.vision-card .vision-card-body {
+  display: none;
+  padding: 16px 18px 18px !important;
+}
+
+.vision-card.is-open .vision-card-body {
+  display: block !important;
+}
+/* SPACIOUS SCRIPTURE SPOTLIGHT CARD & BRIGHT GOLD DIARY ENTRY COUNTS */
+.scripture-spotlight-card {
+  display: block !important;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.scripture-spotlight-card .word-display-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.scripture-spotlight-card blockquote {
+  font-family: var(--font-heading);
+  font-size: 22px !important;
+  font-style: italic;
+  color: var(--color-text);
+  margin: 16px auto 10px;
+  max-width: 720px;
+}
+
+.month-tile span,
+.yearly-tile span,
+.month-entry-count {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--color-primary) !important;
+}
+/* FINAL TOUCH: SCRIPTURE 3-LINE BREATHING ROOM & WHITE YEARLY REVIEW TITLE */
+#scripture-spotlight .word-display-row {
+  margin-bottom: 24px !important;
+}
+
+#scripture-spotlight blockquote#active-scripture-text {
+  display: block !important;
+  margin: 22px auto 24px !important;
+  padding: 10px 16px !important;
+}
+
+#scripture-spotlight #scripture-spotlight-form {
+  margin-top: 22px !important;
+  padding-top: 20px !important;
+}
+
+.yearly-tile,
+.yearly-tile strong,
+.yearly-tile h4 {
+  color: #ffffff !important;
+}
+
+.yearly-tile span,
+.yearly-tile .month-entry-count {
+  color: #f3d5b5 !important;
+}
+/* PRECISION CENTERING & SPACING FOR ABUNDANCE, AFFIRMATIONS, SCRIPTURE & YEARLY REVIEW */
+.word-of-year-box .word-display-row {
+  justify-content: center !important;
+  position: relative;
+}
+
+.word-of-year-box #edit-word-btn {
+  position: absolute;
+  right: 0;
+}
+
+#active-affirmation-text {
+  margin: 18px auto 22px !important;
+}
+
+#scripture-spotlight blockquote#active-scripture-text {
+  margin: 32px auto 26px !important;
+}
+
+.yearly-tile {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.yearly-tile span {
+  font-size: 13px !important;
+  color: #f3d5b5 !important;
+}
+/* ENLARGE 2027 YEARLY REVIEW TITLE ABOVE ENTRY BADGE */
+.yearly-tile,
+.yearly-tile strong,
+.yearly-tile .month-name,
+.yearly-tile div:first-child {
+  font-size: 28px !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: 0.6px;
+}
+
+.yearly-tile span:last-child,
+.yearly-tile .month-entry-count {
+  font-size: 13px !important;
+  font-family: var(--font-body) !important;
+  color: #f3d5b5 !important;
 }

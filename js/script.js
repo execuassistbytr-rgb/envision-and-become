@@ -2969,3 +2969,535 @@ if (importBackupFile) {
     reader.readAsText(file);
   });
 }
+/* FLAGSHIP LUXURY DARK, FOCUSED PAGE SWITCHER, GUIDE & SUMMARY CARD */
+(function initFlagshipEnhancements() {
+  const htmlEl = document.documentElement;
+  const savedTheme = localStorage.getItem("envision_main_theme") || "dark";
+  htmlEl.setAttribute("data-theme", savedTheme);
+
+  const themeBtn = document.getElementById("theme-toggle-btn");
+  if (themeBtn) {
+    themeBtn.textContent =
+      savedTheme === "dark" ? "☀ Light Mode" : "🌙 Dark Mode";
+    themeBtn.addEventListener("click", () => {
+      const next =
+        htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      htmlEl.setAttribute("data-theme", next);
+      localStorage.setItem("envision_main_theme", next);
+      themeBtn.textContent = next === "dark" ? "☀ Light Mode" : "🌙 Dark Mode";
+    });
+  }
+
+  const allSectionIds = [
+    "resolutions",
+    "vision",
+    "faith",
+    "monthly",
+    "progress",
+  ];
+  const welcomeHero = document.querySelector(".welcome-section");
+  const navLinks = document.querySelectorAll("#flagship-main-nav a[data-sec]");
+  const brandHome = document.getElementById("brand-home-link");
+
+  function showPageSection(secId) {
+    const showAll = !secId || secId === "all";
+    const motiveRibbon = document.querySelector(".motive-ribbon");
+    if (welcomeHero) welcomeHero.style.display = showAll ? "" : "none";
+    if (motiveRibbon) motiveRibbon.style.display = showAll ? "" : "none";
+    allSectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = showAll || id === secId ? "" : "none";
+    });
+    navLinks.forEach((a) =>
+      a.classList.toggle("active-sec-tab", a.dataset.sec === secId),
+    );
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  if (brandHome) {
+    brandHome.addEventListener("click", (e) => {
+      e.preventDefault();
+      showPageSection("all");
+    });
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      showPageSection(link.dataset.sec);
+    });
+  });
+
+  document.querySelectorAll('.hero-cta-row a[href^="#"]').forEach((cta) => {
+    cta.addEventListener("click", (e) => {
+      const target = cta.getAttribute("href").replace("#", "");
+      if (allSectionIds.includes(target)) {
+        e.preventDefault();
+        showPageSection(target);
+      }
+    });
+  });
+  const mainMantras = [
+    "To envision is to see your 2027 future clearly; to become is to honor it with faith, discipline, and daily action.",
+    "Small, faithful steps each month build an extraordinary 2027.",
+    'Anchor every goal in your "why" and let faith turn obstacles into stepping stones.',
+    "You are becoming the person your 2027 vision requires, one intentional day at a time.",
+  ];
+  let mIdx = 0;
+  const nextMantraBtn = document.getElementById("next-main-mantra-btn");
+  const mantraText = document.getElementById("main-mantra-text");
+  if (nextMantraBtn && mantraText) {
+    nextMantraBtn.addEventListener("click", () => {
+      mIdx = (mIdx + 1) % mainMantras.length;
+      mantraText.textContent = mainMantras[mIdx];
+    });
+  }
+
+  const guideModal = document.getElementById("main-guide-modal");
+  const openGuideBtn = document.getElementById("open-guide-btn");
+  const closeGuideBtn = document.getElementById("close-guide-modal");
+  if (openGuideBtn && guideModal)
+    openGuideBtn.addEventListener("click", () =>
+      guideModal.classList.remove("hidden"),
+    );
+  if (closeGuideBtn && guideModal)
+    closeGuideBtn.addEventListener("click", () =>
+      guideModal.classList.add("hidden"),
+    );
+
+  const summaryModal = document.getElementById("main-summary-modal");
+  const openSummaryBtn = document.getElementById("open-summary-btn");
+  const closeSummaryBtn = document.getElementById("close-summary-modal");
+
+  function collectMainGoals() {
+    const cards = Array.from(
+      document.querySelectorAll(
+        "#resolution-list .resolution-card, #resolution-list article",
+      ),
+    );
+    return cards.map((card) => {
+      const title =
+        card.querySelector("h3, h4")?.textContent?.trim() || "2027 Resolution";
+      const meta =
+        card.querySelector("p:nth-of-type(2)")?.textContent?.trim() ||
+        "Active 2027 Intention";
+      return { title, meta };
+    });
+  }
+
+  if (openSummaryBtn && summaryModal) {
+    openSummaryBtn.addEventListener("click", () => {
+      const items = collectMainGoals();
+      const pctEl = document.getElementById("progress-percent");
+      const pctText = pctEl ? pctEl.textContent.trim() : "2027";
+      document.getElementById("poster-overall-pct").textContent =
+        `${pctText} Momentum`;
+      const listEl = document.getElementById("poster-goals-list");
+      listEl.innerHTML = items.length
+        ? items
+            .map(
+              (g) =>
+                `<li><strong>${g.title}</strong><span>${g.meta}</span></li>`,
+            )
+            .join("")
+        : "<li><strong>My 2027 Vision &amp; Faith Journey</strong><span>Add resolutions in Envision to showcase them on your Summary Card.</span></li>";
+      document.getElementById("summary-copy-msg").textContent = "";
+      summaryModal.classList.remove("hidden");
+    });
+  }
+
+  if (closeSummaryBtn && summaryModal)
+    closeSummaryBtn.addEventListener("click", () =>
+      summaryModal.classList.add("hidden"),
+    );
+
+  const copyBtn = document.getElementById("copy-summary-text-btn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const items = collectMainGoals();
+      const text = [
+        "ENVISION & BECOME · LIFE IN PROGRESS 2027",
+        "",
+        ...items.map((g, i) => `${i + 1}. ${g.title}: ${g.meta}`),
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("summary-copy-msg").textContent = "✓ Copied!";
+      } catch {}
+    });
+  }
+
+  const pdfBtn = document.getElementById("print-summary-pdf-btn");
+  if (pdfBtn) pdfBtn.addEventListener("click", () => window.print());
+
+  const pngBtn = document.getElementById("download-summary-png-btn");
+  if (pngBtn) {
+    pngBtn.addEventListener("click", () => {
+      const items = collectMainGoals();
+      const pctText =
+        document.getElementById("poster-overall-pct")?.textContent || "2027";
+      const canvas = document.createElement("canvas");
+      canvas.width = 960;
+      canvas.height = 240 + Math.max(items.length, 1) * 88;
+      const ctx = canvas.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, 960, canvas.height);
+      grad.addColorStop(0, "#241121");
+      grad.addColorStop(1, "#3b1e36");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#f3d5b5";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText("ENVISION & BECOME · LIFE IN PROGRESS 2027", 52, 56);
+      ctx.textAlign = "right";
+      ctx.fillText(pctText.toUpperCase(), 908, 56);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 36px Georgia, serif";
+      ctx.fillText("My 2027 Intentions & Progress", 52, 108);
+      (items.length
+        ? items
+        : [
+            {
+              title: "My 2027 Vision & Faith Journey",
+              meta: "Envision & Become · Life in Progress 2027",
+            },
+          ]
+      ).forEach((g, i) => {
+        const y = 142 + i * 88;
+        ctx.fillStyle = "rgba(255,255,255,0.09)";
+        ctx.fillRect(52, y, 856, 72);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText(g.title.slice(0, 68), 72, y + 30);
+        ctx.fillStyle = "#e6cde1";
+        ctx.font = "14px sans-serif";
+        ctx.fillText(g.meta.slice(0, 84), 72, y + 54);
+      });
+      ctx.fillStyle = "#f3d5b5";
+      ctx.font = "14px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(
+        "Designed by Tammy Richards · Envision & Become · Life in Progress 2027",
+        480,
+        canvas.height - 26,
+      );
+      const a = document.createElement("a");
+      a.download = "envision-become-2027-summary.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+      document.getElementById("summary-copy-msg").textContent =
+        "✓ PNG Downloaded!";
+    });
+  }
+})();
+/* PHASE B: ACCORDION LIST ROWS, PHOTO-TILE VISION CARDS & SCRIPTURE SPOTLIGHT */
+(function initCompactAndFaithUpgrades() {
+  const SCRIPTURE_KEY = "envision_scripture_spotlight_2027";
+  const defaultScriptures = {
+    "Scripture of the Day": "“Be still, and know that I am God.” (Psalm 46:10)",
+    "Scripture of the Week":
+      "“Commit to the Lord whatever you do, and he will establish your plans.” (Proverbs 16:3)",
+    "Scripture of the Month":
+      "“I can do all this through him who gives me strength.” (Philippians 4:13)",
+  };
+  let savedScriptures =
+    JSON.parse(localStorage.getItem(SCRIPTURE_KEY)) || defaultScriptures;
+
+  const cadSelect = document.getElementById("scripture-cadence-select");
+  const cadBadge = document.getElementById("scripture-cadence-badge");
+  const activeVerseEl = document.getElementById("active-scripture-text");
+  const editVerseBtn = document.getElementById("edit-scripture-btn");
+  const verseForm = document.getElementById("scripture-spotlight-form");
+  const verseInput = document.getElementById("spotlight-verse-input");
+  const cancelVerseBtn = document.getElementById("cancel-scripture-btn");
+
+  function renderScriptureSpotlight() {
+    if (!cadSelect || !activeVerseEl) return;
+    const key = cadSelect.value;
+    cadBadge.textContent = key.toUpperCase();
+    activeVerseEl.textContent = savedScriptures[key] || defaultScriptures[key];
+  }
+
+  if (cadSelect) {
+    cadSelect.addEventListener("change", renderScriptureSpotlight);
+    renderScriptureSpotlight();
+  }
+  if (editVerseBtn && verseForm) {
+    editVerseBtn.addEventListener("click", () => {
+      verseInput.value = savedScriptures[cadSelect.value] || "";
+      verseForm.classList.remove("hidden");
+      verseInput.focus();
+    });
+  }
+  if (cancelVerseBtn && verseForm)
+    cancelVerseBtn.addEventListener("click", () =>
+      verseForm.classList.add("hidden"),
+    );
+  if (verseForm) {
+    verseForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = verseInput.value.trim();
+      if (!val) return;
+      savedScriptures[cadSelect.value] = val;
+      localStorage.setItem(SCRIPTURE_KEY, JSON.stringify(savedScriptures));
+      verseForm.classList.add("hidden");
+      renderScriptureSpotlight();
+    });
+  }
+
+  function renderUnifiedFaithFeed() {
+    const host = document.getElementById("faith-all-list");
+    if (!host) return;
+    host.classList.add("accordion-list-mode");
+    const items = [];
+    (bibleEntries || []).forEach((b) =>
+      items.push({
+        kind: "bible",
+        badge: "Scripture Reading",
+        id: b.id,
+        title: b.passage,
+        sub: b.date,
+        body: [b.verse, b.notes].filter(Boolean).join(" — "),
+      }),
+    );
+    (fastingEntries || []).forEach((f) =>
+      items.push({
+        kind: "fasting",
+        badge: "Fasting Schedule",
+        id: f.id,
+        title: f.type,
+        sub: `${f.purpose} · ${f.dates} (${f.status})`,
+        body: f.focus || "",
+      }),
+    );
+    (prayerEntries || []).forEach((p) =>
+      items.push({
+        kind: "prayers",
+        badge: "Active Prayer",
+        id: p.id,
+        title: p.title,
+        sub: `${p.category} · ${p.prayedAt}`,
+        body: p.details || "",
+      }),
+    );
+    (testimonyEntries || []).forEach((t) =>
+      items.push({
+        kind: "testimonies",
+        badge: "Answered Prayer",
+        id: t.id,
+        title: t.title,
+        sub: `${t.category} · ${t.answeredAt}`,
+        body: t.story || "",
+      }),
+    );
+
+    if (!items.length) {
+      host.innerHTML =
+        '<div class="empty-state" style="padding:28px"><h3>No faith entries logged yet</h3><p>Use the tabs above to log Bible readings, fasts, prayers, or testimonies.</p></div>';
+      return;
+    }
+
+    host.innerHTML = items
+      .map(
+        (it) => `
+      <article class="accordion-item-card">
+        <button type="button" class="accordion-row-trigger" data-acc-toggle>
+          <div class="accordion-row-left">
+            <span class="resolution-category" style="margin:0">${it.badge}</span>
+            <span class="accordion-row-title">${it.title}</span>
+            <span class="accordion-row-meta">${it.sub}</span>
+          </div>
+          <span class="accordion-chevron">▾</span>
+        </button>
+        <div class="accordion-body-panel">
+          <p style="margin:0 0 12px">${it.body || "No additional notes recorded."}</p>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button type="button" class="edit-button" data-f-edit="${it.kind}:${it.id}">Edit</button>
+            <button type="button" class="delete-button" data-f-del="${it.kind}:${it.id}">Delete</button>
+          </div>
+        </div>
+      </article>
+    `,
+      )
+      .join("");
+  }
+  function wrapAsAccordionList(
+    containerId,
+    titleSelector,
+    badgeSelector,
+    metaSelector,
+  ) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.classList.add("accordion-list-mode");
+    container.querySelectorAll("article").forEach((card) => {
+      if (card.dataset.accReady) return;
+      card.dataset.accReady = "1";
+      const titleText =
+        card.querySelector(titleSelector)?.textContent?.trim() || "Item";
+      const badgeText =
+        card.querySelector(badgeSelector)?.textContent?.trim() || "";
+      const metaText =
+        card.querySelector(metaSelector)?.textContent?.trim() || "";
+
+      const panel = document.createElement("div");
+      panel.className = "accordion-body-panel";
+      while (card.firstChild) panel.appendChild(card.firstChild);
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "accordion-row-trigger";
+      trigger.setAttribute("data-acc-toggle", "");
+      trigger.innerHTML = `<div class="accordion-row-left">${badgeText ? `<span class="resolution-category" style="margin:0">${badgeText}</span>` : ""}<span class="accordion-row-title">${titleText}</span><span class="accordion-row-meta">${metaText}</span></div><span class="accordion-chevron">▾</span>`;
+
+      card.classList.add("accordion-item-card");
+      card.appendChild(trigger);
+      card.appendChild(panel);
+    });
+  }
+
+  function makeVisionPhotoTiles() {
+    document.querySelectorAll("#vision-list .vision-card").forEach((card) => {
+      if (card.dataset.tileReady) return;
+      card.dataset.tileReady = "1";
+      const titleText =
+        card.querySelector("h3")?.textContent?.trim() || "Vision";
+      const body = card.querySelector(".vision-card-body");
+      if (!body) return;
+
+      const bar = document.createElement("div");
+      bar.className = "vision-tile-bar";
+      bar.innerHTML = `<h4>${titleText}</h4><button type="button" class="expand-toggle-btn" data-tile-exp>Expand ▾</button>`;
+      card.insertBefore(bar, body);
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const accBtn = e.target.closest("[data-acc-toggle]");
+    if (accBtn)
+      accBtn.closest(".accordion-item-card")?.classList.toggle("is-open");
+
+    const tileBtn = e.target.closest("[data-tile-exp]");
+    if (tileBtn) {
+      const card = tileBtn.closest(".vision-card");
+      if (card) {
+        const open = card.classList.toggle("is-open");
+        tileBtn.textContent = open ? "Hide ▴" : "Expand ▾";
+      }
+    }
+
+    const editAttr = e.target.closest("[data-f-edit]")?.dataset.fEdit;
+    if (editAttr) {
+      const [kind, rawId] = editAttr.split(":");
+      const id = Number(rawId);
+      if (kind === "bible") {
+        const entry = bibleEntries.find((x) => x.id === id);
+        if (!entry) return;
+        const p = prompt("Edit Book, Chapter & Verses:", entry.passage);
+        if (p !== null && p.trim()) entry.passage = p.trim();
+        const n = prompt("Edit Notes / Revelation:", entry.notes || "");
+        if (n !== null) entry.notes = n.trim();
+        saveData();
+        displayBibleEntries();
+        renderUnifiedFaithFeed();
+      } else if (kind === "prayers") {
+        const entry = prayerEntries.find((x) => x.id === id);
+        if (!entry) return;
+        const t = prompt("Edit Prayer Title:", entry.title);
+        if (t !== null && t.trim()) entry.title = t.trim();
+        const d = prompt("Edit Full Prayer & Scripture:", entry.details || "");
+        if (d !== null) entry.details = d.trim();
+        saveData();
+        displayPrayerEntries();
+        renderUnifiedFaithFeed();
+      } else if (kind === "fasting") {
+        const entry = fastingEntries.find((x) => x.id === id);
+        if (!entry) return;
+        const dt = prompt("Edit Fasting Dates / Schedule:", entry.dates);
+        if (dt !== null && dt.trim()) entry.dates = dt.trim();
+        saveData();
+        displayFastingEntries();
+        renderUnifiedFaithFeed();
+      }
+    }
+
+    const delAttr = e.target.closest("[data-f-del]")?.dataset.fDel;
+    if (delAttr && confirm("Remove this faith entry?")) {
+      const [kind, rawId] = delAttr.split(":");
+      const id = Number(rawId);
+      if (kind === "bible") {
+        bibleEntries = bibleEntries.filter((x) => x.id !== id);
+        displayBibleEntries();
+      }
+      if (kind === "fasting") {
+        fastingEntries = fastingEntries.filter((x) => x.id !== id);
+        displayFastingEntries();
+      }
+      if (kind === "prayers") {
+        prayerEntries = prayerEntries.filter((x) => x.id !== id);
+        displayPrayerEntries();
+      }
+      if (kind === "testimonies") {
+        testimonyEntries = testimonyEntries.filter((x) => x.id !== id);
+        displayTestimonies();
+      }
+      saveData();
+      renderUnifiedFaithFeed();
+    }
+  });
+
+  function applyAllCompactViews() {
+    renderUnifiedFaithFeed();
+    wrapAsAccordionList(
+      "resolution-list",
+      "h3",
+      ".resolution-category",
+      ".resolution-dates",
+    );
+    wrapAsAccordionList(
+      "diary-entries-list",
+      "h4",
+      ".cadence-badge",
+      ".resolution-dates",
+    );
+    makeVisionPhotoTiles();
+  }
+
+  const faithTabsEl = document.getElementById("faith-tabs");
+  const allFaithListEl = document.getElementById("faith-all-list");
+  if (faithTabsEl && allFaithListEl) {
+    faithTabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-faithtab]");
+      if (!btn) return;
+      const tab = btn.dataset.faithtab;
+      allFaithListEl.style.display = tab === "all" ? "" : "none";
+      if (tab === "all")
+        document
+          .querySelectorAll(".faith-panel")
+          .forEach((p) => (p.hidden = true));
+    });
+  }
+
+  const observer = new MutationObserver(() => applyAllCompactViews());
+  [
+    "resolution-list",
+    "vision-list",
+    "diary-entries-list",
+    "bible-list",
+    "fasting-list",
+    "prayer-list",
+    "testimony-list",
+  ].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el, { childList: true });
+  });
+
+  applyAllCompactViews();
+})();
+document.getElementById("header-backup-btn")?.addEventListener("click", () => {
+  document.getElementById("export-backup-btn")?.click();
+});
+
+document.getElementById("header-restore-btn")?.addEventListener("click", () => {
+  document.getElementById("import-backup-file")?.click();
+});

@@ -1,7 +1,6 @@
 <!-- Copyright (c) 2026 Tammy Richards. All Rights Reserved. -->
-
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,49 +8,186 @@
       name="description"
       content="Envision & Become. Create your vision, set meaningful resolutions, nurture your faith, and track your journey through 2027."
     />
-    <title>Envision &amp; Become | Life in Progress 2027</title>
+    <title>
+      Envision &amp; Become | Flagship Edition · Life in Progress 2027
+    </title>
 
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/script.js" defer></script>
   </head>
 
   <body>
     <header class="site-header">
-      <a href="#" class="brand"> ENVISION <span>&amp;</span> BECOME </a>
+      <a href="#all" class="brand" id="brand-home-link">
+        ENVISION <span>&amp;</span> BECOME
+      </a>
 
-      <nav class="main-nav">
-        <a href="#vision">My Vision</a>
-        <a href="#faith">Faith &amp; Spirit</a>
-        <a href="#resolutions">My Resolutions</a>
-        <a href="#monthly">Check-in Diary</a>
-        <a href="#progress">My Progress</a>
+      <nav class="main-nav" id="flagship-main-nav">
+        <a href="#resolutions" data-sec="resolutions">Envision (Resolutions)</a>
+        <a href="#vision" data-sec="vision">Become (Vision)</a>
+        <a href="#faith" data-sec="faith">Moved by Faith</a>
+        <a href="#monthly" data-sec="monthly">Words to Live By</a>
+        <a href="#progress" data-sec="progress">2027 Momentum</a>
       </nav>
 
-      <p class="edition">2027 EDITION</p>
+      <div class="header-tools">
+        <button
+          type="button"
+          id="open-summary-btn"
+          class="tool-pill-btn gold-pill"
+        >
+          ✦ Summary Card
+        </button>
+        <button type="button" id="open-guide-btn" class="tool-pill-btn">
+          How It Works
+        </button>
+        <button
+          type="button"
+          id="header-backup-btn"
+          class="tool-pill-btn"
+          title="Download full 2027 JSON backup"
+        >
+          ⬇ Backup
+        </button>
+        <button
+          type="button"
+          id="header-restore-btn"
+          class="tool-pill-btn"
+          title="Restore from a saved JSON backup"
+        >
+          ⬆ Restore
+        </button>
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="tool-pill-btn"
+          title="Switch Dark / Light Theme"
+        >
+          ☀ Light Mode
+        </button>
+      </div>
     </header>
+
+    <div class="motive-ribbon">
+      <div class="motive-ribbon-inner">
+        <span class="motive-badge">WHY ENVISION &amp; BECOME →</span>
+        <p id="main-mantra-text">
+          To envision is to see your 2027 future clearly; to become is to honor
+          it with faith, discipline, and daily action.
+        </p>
+        <button type="button" id="next-main-mantra-btn" class="motive-next-btn">
+          Next Quote ↻
+        </button>
+      </div>
+    </div>
 
     <main class="dashboard">
       <section class="welcome-section">
         <p class="eyebrow">A NEW YEAR. A NEW CHAPTER.</p>
         <h1>Become who you<br />were meant to be.</h1>
         <p class="welcome-text">
-          A space for your dreams, your intentions, your faith, and every little
-          step that takes you closer.
+          A luxury sanctuary for your dreams, your intentions, your faith, and
+          every faithful step that takes you closer in 2027.
         </p>
-        <a href="#vision" class="primary-button"> Begin your journey </a>
+        <div class="hero-cta-row">
+          <a href="#vision" class="primary-button">Begin Your Journey</a>
+          <a href="#progress" class="secondary-button">View 2027 Dashboard</a>
+        </div>
+      </section>
+      <section class="content-section" id="resolutions">
+        <div class="section-heading">
+          <p class="eyebrow">SMALL STEPS. MEANINGFUL CHANGE.</p>
+          <h2>Envision: My 2027 Resolutions</h2>
+          <p>Turn the things that matter into goals you can work towards.</p>
+        </div>
+
+        <div class="empty-state" id="resolution-empty">
+          <span class="empty-icon">*</span>
+          <h3>What do you want to become?</h3>
+          <p>Start with one meaningful resolution. You can build from there.</p>
+        </div>
+
+        <div id="category-filters" class="category-filters" hidden></div>
+
+        <div id="resolution-list" class="resolutions-grid" hidden></div>
+
+        <form id="resolution-form" class="resolution-form-card" hidden>
+          <p class="eyebrow">NEW 2027 INTENTION</p>
+          <h3>Add a resolution</h3>
+
+          <div class="form-group">
+            <label for="res-title">Resolution</label>
+            <input
+              type="text"
+              id="res-title"
+              placeholder="e.g., Build my first web application"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="res-why">Why</label>
+            <textarea
+              id="res-why"
+              rows="3"
+              placeholder="Why does this goal matter to you?"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="res-category">Category</label>
+            <select id="res-category"></select>
+          </div>
+
+          <div class="form-group" id="custom-category-group" hidden>
+            <label for="custom-category-input">New Category Name</label>
+            <input
+              type="text"
+              id="custom-category-input"
+              placeholder="e.g., Faith & Spirituality, Creative Arts..."
+            />
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              id="cancel-resolution-btn"
+              class="secondary-button"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="primary-button">
+              Save resolution
+            </button>
+          </div>
+        </form>
+
+        <div style="text-align: center; margin-top: 24px">
+          <button
+            class="primary-button"
+            id="show-resolution-form"
+            type="button"
+          >
+            + Add a resolution
+          </button>
+        </div>
       </section>
 
       <section class="content-section" id="vision">
         <div class="section-heading">
           <p class="eyebrow">DREAM IT. SEE IT. BELIEVE IT.</p>
-          <h2>My Vision Board</h2>
+          <h2>Become: My Vision Board</h2>
           <p>
             Anchor your year with your Word for 2027, speak daily affirmations,
             and build multi-photo galleries for every dream.
           </p>
         </div>
 
-        <div class="affirmation-spotlight" id="affirmation-spotlight">
+        <div class="scripture-spotlight-card" id="scripture-spotlight">
           <div class="word-of-year-box">
             <p class="eyebrow" style="margin-bottom: 6px">MY WORD FOR 2027</p>
             <div class="word-display-row">
@@ -278,7 +414,7 @@
             <div class="form-group">
               <label for="vision-target">Target Date / Milestone</label>
               <input
-                type="text"
+                type="date"
                 id="vision-target"
                 placeholder="e.g., Q3 2027, Dec 2027"
               />
@@ -322,11 +458,77 @@
       <section class="content-section" id="faith">
         <div class="section-heading">
           <p class="eyebrow">WALK BY FAITH. GROW IN GRACE.</p>
-          <h2>Faith &amp; Spirituality Sanctuary</h2>
+          <h2>Moved by Faith: Spirituality Sanctuary</h2>
           <p>
             Your daily Bible reading &amp; journal, fasting schedule, prayer
             requests, and testimonies of answered prayers.
           </p>
+        </div>
+        <!-- SCRIPTURE OF THE DAY / WEEK / MONTH SPOTLIGHT -->
+        <div
+          class="affirmation-spotlight"
+          id="scripture-spotlight"
+          style="margin-bottom: 24px"
+        >
+          <div
+            class="word-display-row"
+            style="justify-content: space-between; margin-bottom: 8px"
+          >
+            <span class="motive-badge" id="scripture-cadence-badge"
+              >SCRIPTURE OF THE DAY</span
+            >
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <select
+                id="scripture-cadence-select"
+                class="board-month-select"
+                style="padding: 6px 12px; font-size: 13px"
+              >
+                <option value="Scripture of the Day">
+                  Scripture of the Day
+                </option>
+                <option value="Scripture of the Week">
+                  Scripture of the Week
+                </option>
+                <option value="Scripture of the Month">
+                  Scripture of the Month
+                </option>
+              </select>
+              <button
+                type="button"
+                id="edit-scripture-btn"
+                class="secondary-button"
+                style="padding: 6px 14px; font-size: 13px"
+              >
+                + Pin Scripture
+              </button>
+            </div>
+          </div>
+          <blockquote
+            id="active-scripture-text"
+            style="font-size: 19px; margin: 8px 0"
+          >
+            “Be still, and know that I am God.” — Psalm 46:10
+          </blockquote>
+          <form
+            id="scripture-spotlight-form"
+            class="mini-inline-form hidden"
+            style="margin-top: 12px"
+          >
+            <input
+              type="text"
+              id="spotlight-verse-input"
+              placeholder="Enter Scripture & Reference (e.g., Matthew 6:8)..."
+              required
+            />
+            <button type="submit" class="primary-button">Save Scripture</button>
+            <button
+              type="button"
+              id="cancel-scripture-btn"
+              class="secondary-button"
+            >
+              Cancel
+            </button>
+          </form>
         </div>
 
         <div class="faith-stats-bar">
@@ -349,11 +551,10 @@
         </div>
 
         <div class="diary-tabs" id="faith-tabs">
-          <button
-            type="button"
-            class="filter-pill active"
-            data-faithtab="bible"
-          >
+          <button type="button" class="filter-pill active" data-faithtab="all">
+            All Faith Entries
+          </button>
+          <button type="button" class="filter-pill" data-faithtab="bible">
             Bible Reading &amp; Journal
           </button>
           <button type="button" class="filter-pill" data-faithtab="fasting">
@@ -367,7 +568,13 @@
           </button>
         </div>
 
-        <div id="faith-panel-bible" class="faith-panel">
+        <div
+          id="faith-all-list"
+          class="resolutions-grid"
+          style="margin-bottom: 24px"
+        ></div>
+
+        <div id="faith-panel-bible" class="faith-panel" hidden>
           <form id="bible-form" class="diary-form-card" hidden>
             <p class="eyebrow">DAILY SCRIPTURE LOG</p>
             <h4>Log Bible Reading &amp; Revelation</h4>
@@ -660,90 +867,10 @@
         </div>
       </section>
 
-      <section class="content-section" id="resolutions">
-        <div class="section-heading">
-          <p class="eyebrow">SMALL STEPS. MEANINGFUL CHANGE.</p>
-          <h2>My 2027 Resolutions</h2>
-          <p>Turn the things that matter into goals you can work towards.</p>
-        </div>
-
-        <div class="empty-state" id="resolution-empty">
-          <span class="empty-icon">*</span>
-          <h3>What do you want to become?</h3>
-          <p>Start with one meaningful resolution. You can build from there.</p>
-        </div>
-
-        <div id="category-filters" class="category-filters" hidden></div>
-
-        <div id="resolution-list" class="resolutions-grid" hidden></div>
-
-        <form id="resolution-form" class="resolution-form-card" hidden>
-          <p class="eyebrow">NEW 2027 INTENTION</p>
-          <h3>Add a resolution</h3>
-
-          <div class="form-group">
-            <label for="res-title">Resolution</label>
-            <input
-              type="text"
-              id="res-title"
-              placeholder="e.g., Build my first web application"
-              required
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="res-why">Why</label>
-            <textarea
-              id="res-why"
-              rows="3"
-              placeholder="Why does this goal matter to you?"
-              required
-            ></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="res-category">Category</label>
-            <select id="res-category"></select>
-          </div>
-
-          <div class="form-group" id="custom-category-group" hidden>
-            <label for="custom-category-input">New Category Name</label>
-            <input
-              type="text"
-              id="custom-category-input"
-              placeholder="e.g., Faith & Spirituality, Creative Arts..."
-            />
-          </div>
-
-          <div class="form-actions">
-            <button
-              type="button"
-              id="cancel-resolution-btn"
-              class="secondary-button"
-            >
-              Cancel
-            </button>
-            <button type="submit" class="primary-button">
-              Save resolution
-            </button>
-          </div>
-        </form>
-
-        <div style="text-align: center; margin-top: 24px">
-          <button
-            class="primary-button"
-            id="show-resolution-form"
-            type="button"
-          >
-            + Add a resolution
-          </button>
-        </div>
-      </section>
-
       <section class="content-section" id="monthly">
         <div class="section-heading">
           <p class="eyebrow">ONE STEP AT A TIME</p>
-          <h2>Your 2027 Check-in Diary</h2>
+          <h2>Words to Live By: 2027 Check-in Diary</h2>
           <p>
             Select any month (or Full Year Review) to log daily, weekly,
             biweekly, monthly, or yearly reflections on your journey.
@@ -891,7 +1018,7 @@
       <section class="overview" id="progress">
         <div class="section-heading">
           <p class="eyebrow">YOUR 2027 COMMAND DASHBOARD</p>
-          <h2>My Progress Overview</h2>
+          <h2>Momentum: Progress Overview</h2>
           <p>
             Track live momentum across every vision category, resolution, faith
             milestone, and check-in cadence.
@@ -928,8 +1055,8 @@
             <h3>Backup &amp; Restore Data</h3>
             <p>
               Download a full backup file of your Vision Board, photos, Faith
-              Sanctuary, Resolutions, and Check-in Diary—or restore from a saved
-              backup anytime.
+              Sanctuary, Resolutions, and Check-in Diary, or restore from a
+              saved backup anytime.
             </p>
           </div>
 
@@ -952,13 +1079,159 @@
     </main>
 
     <footer>
-      <p>ENVISION &amp; BECOME - LIFE IN PROGRESS 2027</p>
+      <p>
+        ENVISION &amp; BECOME &bull; FLAGSHIP EDITION &bull; LIFE IN PROGRESS
+        2027
+      </p>
       <p>Your vision. Your goals. Your journey.</p>
-      <p style="margin-top: 8px; font-size: 11px">
-        Created &amp; Designed by Tammy Richards &bull; &copy; 2026 All Rights
-        Reserved.
+      <p style="margin-top: 10px; font-size: 13px">
+        Created &amp; Designed by <strong>Tammy Richards</strong> &bull;
+        <a
+          href="https://github.com/execuassistbytr-rgb"
+          target="_blank"
+          rel="noopener"
+          style="
+            color: var(--color-primary);
+            font-weight: 700;
+            text-decoration: underline;
+          "
+          >GitHub: @execuassistbytr-rgb ↗</a
+        >
+        &bull; &copy; 2027 All Rights Reserved.
       </p>
     </footer>
-    html>
+
+    <!-- SHAREABLE SUMMARY CARD MODAL -->
+    <div
+      id="main-summary-modal"
+      class="flagship-modal hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="flagship-modal-card">
+        <div class="flagship-modal-head">
+          <h3>Your 2027 Shareable Summary Card</h3>
+          <button type="button" id="close-summary-modal" class="flagship-close">
+            &times;
+          </button>
+        </div>
+        <div id="main-summary-poster" class="golden-poster">
+          <div class="golden-poster-top">
+            <span>ENVISION &amp; BECOME · 2027 EDITION</span>
+            <span id="poster-overall-pct">0% Momentum</span>
+          </div>
+          <h4>My 2027 Intentions &amp; Progress</h4>
+          <ul id="poster-goals-list" class="golden-poster-list"></ul>
+          <div class="golden-poster-footer">
+            <span id="poster-footer-stats"
+              >Designed by Tammy Richards · Life in Progress 2027</span
+            >
+          </div>
+        </div>
+        <div class="flagship-modal-actions">
+          <span id="summary-copy-msg" class="gold-text"></span>
+          <div class="flagship-btn-group">
+            <button
+              type="button"
+              id="copy-summary-text-btn"
+              class="secondary-button"
+            >
+              Copy Text
+            </button>
+            <button
+              type="button"
+              id="print-summary-pdf-btn"
+              class="secondary-button"
+            >
+              Download PDF
+            </button>
+            <button
+              type="button"
+              id="download-summary-png-btn"
+              class="primary-button"
+            >
+              Download PNG
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS GUIDE MODAL -->
+    <div
+      id="main-guide-modal"
+      class="flagship-modal hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="flagship-modal-card">
+        <div class="flagship-modal-head">
+          <h3>How Envision &amp; Become Works</h3>
+          <button type="button" id="close-guide-modal" class="flagship-close">
+            &times;
+          </button>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-box">
+            <h4>1. Focused Page Navigation (Zero Endless Scrolling)</h4>
+            <p>
+              Click any of the 5 centered tabs (<strong>Envision</strong>,
+              <strong>Become</strong>, <strong>Moved by Faith</strong>,
+              <strong>Words to Live By</strong>, or
+              <strong>2027 Momentum</strong>) to open only that workspace, or
+              click <strong>ENVISION &amp; BECOME</strong> in the top-left to
+              view the full Home Page overview.
+            </p>
+          </div>
+          <div class="guide-box">
+            <h4>2. Envision (My 2027 Resolutions — Accordion List)</h4>
+            <p>
+              Add goals by life category and view them in a clean, uniform
+              accordion list. Click any row to expand your personal "why", mark
+              resolutions complete, edit details, or delete.
+            </p>
+          </div>
+          <div class="guide-box">
+            <h4>
+              3. Become (My Vision Board — Photo Tiles &amp; Word for 2027)
+            </h4>
+            <p>
+              Set your <strong>Word for 2027</strong>, cycle daily affirmations,
+              upload a Master Wallpaper or multi-photo galleries, and click
+              <strong>Expand ▾</strong> on any photo tile to view captions,
+              target dates, progress status, or edit.
+            </p>
+          </div>
+          <div class="guide-box">
+            <h4>4. Moved by Faith (Spirituality Sanctuary)</h4>
+            <p>
+              Pin your <strong>Scripture of the Day, Week, or Month</strong> at
+              the top, browse <strong>All Faith Entries</strong> in expandable
+              rows, or switch sub-tabs to log, <strong>Edit</strong>, or delete
+              Bible Readings, Fasts, Prayers, and Testimonies.
+            </p>
+          </div>
+          <div class="guide-box">
+            <h4>5. Words to Live By (2027 Check-in Diary)</h4>
+            <p>
+              Click any month (<strong>Jan–Dec</strong>) or
+              <strong>2027 Yearly Review</strong> to log Daily, Weekly,
+              Biweekly, Monthly, or Yearly reflections, then click any saved row
+              to expand your full wins and lessons.
+            </p>
+          </div>
+          <div class="guide-box">
+            <h4>6. 2027 Momentum, Summary Card &amp; Header Backup/Restore</h4>
+            <p>
+              Track live analytics in <strong>2027 Momentum</strong>, export a
+              shareable <strong>PNG or PDF Summary Card</strong>, and use the
+              top-right <strong>⬇ Backup</strong> and
+              <strong>⬆ Restore</strong> pills anytime to save or reload a full
+              <code>.json</code> backup file.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
