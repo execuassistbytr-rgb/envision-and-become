@@ -1,20 +1,38 @@
-# Envision & Become | Life in Progress 2027
+# ✨ Envision & Become — Flagship Edition (2027)
 
-A personal goal-setting, vision-boarding, faith journaling, and progress-tracking web application built for 2027.
+A luxury dark-mode personal vision, faith, resolution, and reflection operating system designed to keep your 2027 intentions alive every single day, week, month, and quarter.
 
-## Key Features
+🔗 **Live Flagship App:** https://github.io  
+🎯 **SheCodes Challenge Edition:** https://github.io
 
-- **My Vision Board:** Word for the Year spotlight, rotating Daily Affirmations, Full Year & 12 Monthly boards, multi-photo labeled galleries, and a toggleable Deep Plum Auto-Collage Wall.
-- **Faith & Spirituality Sanctuary:** Daily Bible Reading & Revelation journal, Fasting Schedule (Esther Fast, 21-Day Daniel Fast, etc.), categorized Prayer List, and Answered Prayers & Testimonies log.
-- **2027 Resolutions Manager:** Custom categories, completion tracking, and milestone dates.
-- **Check-in Diary:** 12-month + Yearly reflection workspace supporting Daily, Weekly, Biweekly, Monthly, and Yearly entries with search and mood tracking.
-- **My Progress Command Dashboard:** Live visual progress bars across all vision categories, resolutions, faith milestones, and check-in consistency.
-- **One-Click Backup & Restore:** Full JSON data export and restore with zero external dependencies.
+![Envision & Become 2027 Flagship Dashboard](assets/main-dashboard.png)
 
-## Copyright & Ownership
+## 🌟 Key Features
 
-Created & Designed by Tammy Richards.  
-Copyright (c) 2026 Tammy. All Rights Reserved.  
-Unauthorized copying, redistribution, or commercial use of this code or design is prohibited.
+- **5 Focused Workspaces (Zero Long Scrolling):** Switch seamlessly between **Envision (Resolutions)**, **Become (Vision Board)**, **Moved by Faith (Spirituality Sanctuary)**, **Words to Live By (Check-in Diary)**, and **2027 Momentum (Command Dashboard)**, or click **ENVISION & BECOME** for the full Home overview.
+- **Luxury Obsidian, Royal Plum & Champagne Gold UI:** High-contrast dark theme with a 1-click **☀ Light Mode / 🌙 Dark Mode** toggle.
+- **Accordion Lists & Photo-Tile Vision Galleries:** Expandable accordion rows for resolutions, faith logs, and reflections, plus multi-photo vision cards with an Auto-Collage Wall.
+- **Moved by Faith Sanctuary:** Pin your **Scripture of the Day, Week, or Month**, and log, edit, or filter Bible Readings, Fasting Schedules, Active Prayers, and Answered Testimonies.
+- **Shareable Summary Card & Full JSON Backup:** Export a downloadable **PNG** or **PDF** Summary Card, and back up or restore all data and photos anytime via `.json`.
 
-![Envision and Become Preview](assets/preview.png)
+## 📸 Inside the Flagship Workspace
+
+|               Become: Vision Board Overview                |             Become: Auto-Collage Vision Wall             |
+| :--------------------------------------------------------: | :------------------------------------------------------: |
+| ![Vision Board Overview](assets/vision-board-overview.png) | ![Vision Board Gallery](assets/vision-board-gallery.png) |
+
+|     Moved by Faith: Spirituality Sanctuary     |       Words to Live By: Check-in Diary       |
+| :--------------------------------------------: | :------------------------------------------: |
+| ![Faith Sanctuary](assets/faith-sanctuary.png) | ![Check-in Diary](assets/check-in-diary.png) |
+
+|          2027 Momentum: Command Dashboard          |
+| :------------------------------------------------: |
+| ![Progress Overview](assets/progress-overview.png) |
+
+## 🛠 Built With
+
+- **HTML5**, **CSS3** (Custom Properties, CSS Grid & Flexbox, Responsive Media Queries), and **Vanilla JavaScript (ES6+)** with `localStorage` persistence and HTML5 Canvas PNG export.
+
+---
+
+Designed & Developed by **Tammy Richards** ([@execuassistbytr-rgb](https://github.com)) · © 2027 All Rights Reserved.
